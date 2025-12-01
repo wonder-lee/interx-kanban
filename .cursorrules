@@ -1,0 +1,82 @@
+# Project Rules for InterX Kanban Board
+
+## 1. Project Architecture
+- **Feature-First Structure**:
+  - `src/features/kanban/`: Contains all Kanban-specific logic (components, hooks, store, types).
+  - `src/components/ui/`: Atomic, reusable UI components (Buttons, Cards, Inputs).
+  - `src/components/`: Shared components used across features.
+  - `src/layouts/`: Page layouts.
+  - `src/lib/`: 3rd-party library configurations.
+  - `src/utils/`: Pure utility functions.
+
+## 2. Tech Stack & Libraries
+- **Styling**: Tailwind CSS (+ `clsx`, `tailwind-merge` for class management).
+- **State Management**: Zustand (Global state).
+- **Drag & Drop**: dnd-kit.
+- **Icons**: Lucide React.
+
+## 3. Coding Conventions
+- **Naming**:
+  - Components: `PascalCase` (e.g., `CandidateCard.tsx`)
+  - Functions/Variables: `camelCase` (e.g., `handleDrop`, `candidateList`)
+  - Constants: `UPPER_SNAKE_CASE` (e.g., `MAX_CANDIDATES`)
+  - Types: `PascalCase` (No `I` prefix).
+- **Imports**: Use absolute paths (`@/`) instead of relative paths (`../../`).
+- **Component Structure**:
+  - Define types/interfaces at the top of the file or in a separate types file for the feature.
+  - Separate logic (hooks) from view (JSX) when components become complex.
+
+## 4. Git Conventions (Conventional Commits)
+- `feat`: New feature
+- `fix`: Bug fix
+- `refactor`: Code restructuring without behavior change
+- `style`: Styling changes
+- `chore`: Config/Build changes
+
+## 5. Language
+- Always respond and comment in **Korean** (User preference).
+
+# Project Rules for InterX Kanban Board
+
+## 1. Project Architecture
+- **Feature-First Structure**:
+  - `src/features/kanban/`: Contains all Kanban-specific logic (components, hooks, store, types).
+  - `src/components/ui/`: Atomic, reusable UI components (Buttons, Cards, Inputs).
+  - `src/components/`: Shared components used across features.
+  - `src/layouts/`: Page layouts.
+  - `src/lib/`: 3rd-party library configurations.
+  - `src/utils/`: Pure utility functions.
+
+## 2. Tech Stack & Libraries
+- **Styling**: Tailwind CSS (+ `clsx`, `tailwind-merge` for class management).
+- **State Management**: Zustand (Global state).
+- **Drag & Drop**: dnd-kit.
+- **Icons**: Lucide React.
+
+## 3. Coding Conventions
+- **Naming**:
+  - Components: `PascalCase` (e.g., `CandidateCard.tsx`)
+  - Functions/Variables: `camelCase` (e.g., `handleDrop`, `candidateList`)
+  - Constants: `UPPER_SNAKE_CASE` (e.g., `MAX_CANDIDATES`)
+  - Types: `PascalCase` (No `I` prefix).
+- **Imports**: Use absolute paths (`@/`) instead of relative paths (`../../`).
+- **Component Structure**:
+  - Define types/interfaces at the top of the file or in a separate types file for the feature.
+  - Separate logic (hooks) from view (JSX) when components become complex.
+
+## 4. Git Conventions (Conventional Commits)
+- `feat`: New feature
+- `fix`: Bug fix
+- `refactor`: Code restructuring without behavior change
+- `style`: Styling changes
+- `chore`: Config/Build changes
+
+## 5. Language
+- Always respond and comment in **Korean** (User preference).
+
+## 6. Interaction Workflow
+- **Pre-Edit Analysis**: Before making any code changes, ALWAYS provide a brief summary explaining:
+  - **Why**: The reason for the change.
+  - **What**: The core additions, modifications, or deletions.
+- **User Approval**: Do NOT execute code editing tools immediately. Present the plan and wait for user confirmation before proceeding.
+

@@ -1,7 +1,6 @@
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { Candidate, Column } from '../types';
-import { CandidateCard } from './CandidateCard';
 import { SortableCandidateCard } from './SortableCandidateCard';
 
 interface KanbanColumnProps {

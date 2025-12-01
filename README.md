@@ -80,3 +80,11 @@ src/
 ### 3. 스타일링 전략 (Tailwind CSS)
 - 빠른 프로토타이핑과 일관된 디자인 시스템 적용을 위해 Tailwind CSS를 사용했습니다.
 - `clsx`와 `tailwind-merge` 유틸리티를 조합하여 조건부 스타일링을 안전하게 처리했습니다.
+
+### 4. 개발 환경 및 협업 규칙 (.cursorrules 활용)
+- 프로젝트의 일관성을 유지하기 위해 **`.cursorrules`** 파일을 정의하여 AI(Cursor)와의 협업 규칙을 시스템화했습니다.
+- **정의된 규칙**:
+  - **Architecture**: Feature-First 구조 강제.
+  - **Convention**: 네이밍 규칙(PascalCase, camelCase) 및 절대 경로 Import(`@/`) 사용.
+  - **Workflow**: 코드 변경 전 `Why(이유)` - `What(변경점)` - `Approval(승인)` 프로세스 준수.
+  - **Git**: Conventional Commits 규칙 적용.

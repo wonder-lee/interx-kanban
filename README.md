@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# InterX 채용 관리 보드 (Kanban Board)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+인터엑스 프론트엔드 코딩테스트 과제 제출용 저장소입니다.
+지원자들의 채용 단계를 직관적으로 관리할 수 있는 칸반 보드 형태의 애플리케이션을 구현했습니다.
 
-Currently, two official plugins are available:
+## 🚀 실행 방법
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. 의존성 설치
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. 개발 서버 실행
+```bash
+npm run dev
 ```
+실행 후 브라우저에서 `http://localhost:5173`으로 접속하여 확인하실 수 있습니다.
+
+---
+
+## 🛠 기술 스택 (Tech Stack)
+
+- **Core**: React 19, TypeScript, Vite
+- **Styling**: Tailwind CSS (with `clsx`, `tailwind-merge`)
+- **State Management**: Zustand
+- **Drag & Drop**: @dnd-kit (Core, Sortable, Utilities)
+- **Icons**: Lucide React
+
+---
+
+## ✨ 주요 기능
+
+1. **칸반 보드 UI**
+   - 7단계의 채용 프로세스(`지원` ~ `입사 확정`)를 컬럼 형태로 시각화했습니다.
+   - 각 단계별 지원자 수(Count)를 헤더에 표시합니다.
+   - 반응형 레이아웃 (모바일/데스크탑 가로 스크롤 지원).
+
+2. **드래그 앤 드롭 (DnD)**
+   - `dnd-kit`을 사용하여 부드러운 카드 이동을 구현했습니다.
+   - `SortableContext`를 활용하여 컬럼 간 이동뿐만 아니라 같은 컬럼 내 순서 변경도 고려된 구조입니다.
+   - 드래그 중인 카드는 반투명 처리 및 오버레이(Overlay)를 적용하여 시각적 피드백을 강화했습니다.
+
+3. **지원자 관리**
+   - **상세 보기**: 카드 클릭 시 인터엑스 채용 사이트로 이동합니다. (Drag 이벤트와 Click 이벤트 충돌 방지 처리 완료)
+   - **삭제 기능**: 카드 우측 상단의 `X` 버튼(Hover 시 노출)을 통해 지원자를 목록에서 제거할 수 있습니다. (삭제 전 Confirm 창 표시)
+   - **스크롤**: 지원자가 많아질 경우 해당 컬럼 내부에서만 스크롤이 발생하도록 구현했습니다.
+
+---
+
+## 📂 프로젝트 구조 (Architecture)
+
+유지보수성과 확장성을 고려하여 **기능 중심(Feature-First)** 아키텍처를 채택했습니다.
+
+```text
+src/
+├── components/         # 전역 공유 컴포넌트
+│   └── ui/             # Atomic UI (Button 등)
+├── features/           # 도메인별 기능 모듈
+│   └── kanban/         # [Core] 칸반 보드 관련 로직
+│       ├── components/ # KanbanBoard, KanbanColumn, CandidateCard 등
+│       ├── store/      # Zustand Store (상태 관리)
+│       ├── types/      # 데이터 모델 타입 정의
+│       └── hooks/      # 커스텀 훅
+├── layouts/            # 페이지 레이아웃
+└── utils/              # 유틸리티 함수
+```
+
+---
+
+## 💡 설계 의도 및 고민한 점
+
+### 1. 상태 관리 (Zustand 선정 이유)
+- 칸반 보드는 `지원자 목록`과 `컬럼 상태`가 빈번하게 변경되고 여러 컴포넌트에서 공유되어야 합니다.
+- Redux 대비 보일러플레이트가 적고, Context API보다 렌더링 최적화가 유리한 **Zustand**를 선택하여 간결하게 전역 상태를 관리했습니다.
+
+### 2. Drag & Drop 라이브러리 (@dnd-kit)
+- `react-beautiful-dnd`는 유지보수가 중단된 상태이며, 최신 React 버전에 적합한 **@dnd-kit**을 선택했습니다.
+- 접근성(Keyboard support)이 뛰어나고, 센서(Sensor) 설정을 통해 클릭과 드래그 이벤트를 정교하게 제어할 수 있습니다. (e.g., 5px 이상 움직여야 드래그 시작)
+
+### 3. 스타일링 전략 (Tailwind CSS)
+- 빠른 프로토타이핑과 일관된 디자인 시스템 적용을 위해 Tailwind CSS를 사용했습니다.
+- `clsx`와 `tailwind-merge` 유틸리티를 조합하여 조건부 스타일링을 안전하게 처리했습니다.

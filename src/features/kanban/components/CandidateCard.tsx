@@ -11,8 +11,7 @@ export const CandidateCard = ({ candidate }: CandidateCardProps) => {
   const removeCandidate = useKanbanStore((state) => state.removeCandidate);
 
   const handleCardClick = () => {
-    // 인터엑스 채용 사이트 (예시 URL)
-    window.open('https://interx.io/careers', '_blank');
+    window.open('https://interxlab.career.greetinghr.com/ko/interxlab', '_blank');
   };
 
   const handleDeleteClick = (e: React.MouseEvent) => {
